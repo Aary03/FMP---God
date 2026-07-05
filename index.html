@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markets · Valura.Ai</title>
+<link rel="icon" href="assets/design/assets/logo-valura-icon-gradient.png">
+<link rel="stylesheet" href="assets/design/styles.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div data-topbar="markets"></div>
+
+<main class="container-wide" style="padding:var(--space-7) 0 var(--space-8)">
+
+  <!-- ============ HERO ============ -->
+  <section class="card card-ink card-pad" style="padding:var(--space-8);position:relative;overflow:hidden;margin-bottom:var(--space-7)">
+    <div style="position:relative;z-index:2;max-width:720px">
+      <span class="badge badge-green">✦ New · UCITS ETFs now on Valura</span>
+      <h1 class="h-hero" style="margin:16px 0 10px;color:#fff">Markets, with intelligence.</h1>
+      <p style="font-size:var(--text-body-lg);color:#CFE9DA;line-height:var(--leading-relaxed);margin:0 0 22px">
+        Stocks, ETFs and UCITS funds — each with the signals that actually move decisions:
+        what the smart money is doing, what US lawmakers are buying, and exactly how much India you own.</p>
+      <label class="searchbar" style="max-width:520px;background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:#CFE9DA">
+        🔎<input placeholder="Search Apple, NVIDIA, S&P 500, an ISIN…" style="color:#fff">
+      </label>
+    </div>
+    <div style="position:absolute;right:-40px;top:-40px;width:340px;height:340px;background:var(--grad-brand);opacity:.22;filter:blur(30px);border-radius:50%;z-index:1"></div>
+  </section>
+
+  <!-- ============ SIGNATURE FEATURES ============ -->
+  <div class="grid g-3" style="margin-bottom:var(--space-7)">
+    <div class="card card-pad card-hover">
+      <div class="section-title" style="font-size:var(--text-title)"><span class="ic">🐋</span> Smart-Money Radar</div>
+      <p class="sub" style="margin-top:8px">See how 6,000+ institutions and hedge funds moved in and out each quarter — from SEC 13F filings.</p>
+    </div>
+    <div class="card card-pad card-hover">
+      <div class="section-title" style="font-size:var(--text-title)"><span class="ic">🏛️</span> Washington Watch</div>
+      <p class="sub" style="margin-top:8px">Follow the trades US Senators &amp; Representatives disclose — including the ones that go viral.</p>
+    </div>
+    <div class="card card-pad card-hover">
+      <div class="section-title" style="font-size:var(--text-title)"><span class="ic">🇮🇳</span> India Exposure</div>
+      <p class="sub" style="margin-top:8px">Every global fund shows exactly how much India — and which Indian companies — you're really buying.</p>
+    </div>
+  </div>
+
+  <!-- ============ MARKET LISTS ============ -->
+  <div class="title-row">
+    <div class="section-title"><span class="ic">📈</span> Explore by asset class</div>
+    <div class="tabs" id="assetTabs">
+      <button class="tab active" data-t="stocks">Stocks</button>
+      <button class="tab" data-t="etfs">ETFs</button>
+      <button class="tab" data-t="ucits">UCITS ETFs</button>
+      <button class="tab" data-t="bonds" disabled style="opacity:.5">Bonds</button>
+    </div>
+  </div>
+
+  <div class="col-main">
+    <section class="card" style="padding:var(--space-3)">
+      <div id="assetList"></div>
+    </section>
+
+    <!-- right rail: spotlight + movers -->
+    <div class="stack">
+      <section class="card card-mint card-pad">
+        <div class="eyebrow" id="spotEyebrow">Spotlight · Stocks</div>
+        <div id="spotlight"></div>
+      </section>
+      <section class="card card-pad">
+        <div class="section-title" style="font-size:var(--text-title);margin-bottom:6px"><span class="ic">🔥</span> Why people are looking</div>
+        <div id="movers"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div data-footer></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const H = window.HUB;
+  const titles = { stocks: "Stocks", etfs: "ETFs", ucits: "UCITS ETFs" };
+
+  function row(a) {
+    const href = a.href || "#";
+    return `<a class="asset-row" href="${href}">
+      <div class="asset-logo txt">${a.sy.replace(/\..*/, "").slice(0, 3)}</div>
+      <div class="asset-id">
+        <div class="asset-tk">${a.sy} ${a.ind ? '<span class="badge badge-mint" style="font-size:9px;padding:1px 7px">🇮🇳 India</span>' : ''} <span class="badge badge-outline" style="font-size:9px;padding:1px 7px">${a.tag}</span></div>
+        <div class="asset-nm">${a.nm}</div>
+        <div class="sub" style="font-size:var(--text-xs);color:var(--brand-hover);margin-top:2px">✦ ${a.sig}</div>
+      </div>
+      <div style="width:110px;height:32px" class="hide-sm">${window.sparkline(a.sy, a.chg >= 0, 110, 32)}</div>
+      <div class="asset-num">
+        <div class="asset-px">${F.px(a.px)}</div>
+        <span class="delta ${F.signClass(a.chg)}" style="font-size:var(--text-xs);margin-top:4px"><span class="arw">${F.arrow(a.chg)}</span> ${F.pct(a.chg)}</span>
+      </div></a>`;
+  }
+
+  function render(tab) {
+    $("#assetList").innerHTML = H[tab].map(row).join("");
+    $("#spotEyebrow").textContent = "Spotlight · " + titles[tab];
+    const s = H[tab][0];
+    $("#spotlight").innerHTML = `<h2 style="font-size:var(--text-h4);margin:8px 0 4px">${s.nm}</h2>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <span class="big-num" style="font-size:var(--text-h4)">${F.px(s.px)}</span>
+        <span class="delta ${F.signClass(s.chg)}"><span class="arw">${F.arrow(s.chg)}</span> ${F.pct(s.chg)}</span></div>
+      <p class="sub" style="color:var(--brand-ink);margin:0 0 14px">✦ ${s.sig}</p>
+      <a class="btn btn-primary btn-block" href="${s.href || '#'}">Open ${s.sy} →</a>`;
+    $("#movers").innerHTML = H[tab].slice(1, 4).map(a => `<div class="asset-row" style="padding:10px 6px">
+      <div class="asset-logo txt" style="width:32px;height:32px;font-size:11px">${a.sy.replace(/\..*/,'').slice(0,3)}</div>
+      <div class="asset-id"><div class="asset-tk" style="font-size:var(--text-sm)">${a.sy}</div><div class="asset-nm">${a.sig}</div></div>
+      <span class="delta ${F.signClass(a.chg)}" style="font-size:var(--text-xs)">${F.pct(a.chg)}</span></div>`).join("");
+  }
+
+  $("#assetTabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if (!b || b.disabled) return;
+    $("#assetTabs").querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    b.classList.add("active"); render(b.dataset.t);
+  });
+  render("stocks");
+})();
+</script>
+<style>@media(max-width:820px){.hide-sm{display:none}}</style>
+</body>
+</html>

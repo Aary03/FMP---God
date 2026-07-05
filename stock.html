@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA · Valura.Ai</title>
+<link rel="icon" href="assets/design/assets/logo-valura-icon-gradient.png">
+<link rel="stylesheet" href="assets/design/styles.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div data-topbar="markets"></div>
+
+<main class="container-wide" style="padding-top:var(--space-6);padding-bottom:var(--space-8)">
+  <div class="sub" style="margin-bottom:var(--space-4)"><a href="index.html">Markets</a> › <a href="index.html">Stocks</a> › <b class="strong">NVDA</b></div>
+
+  <!-- ============ ASSET HEADER ============ -->
+  <section class="card card-pad" style="margin-bottom:var(--space-6)">
+    <div class="assethead">
+      <div class="logo txt">NV</div>
+      <div style="flex:1;min-width:220px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <h1 style="font-size:var(--text-h3)">NVIDIA Corporation</h1>
+          <span class="badge badge-outline mono">NVDA · NASDAQ</span>
+          <span class="badge badge-mint">Semiconductors</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:14px;margin-top:12px;flex-wrap:wrap">
+          <div class="px-big" id="px"></div>
+          <div id="delta"></div>
+          <div class="inr" id="inr" style="padding-bottom:3px"></div>
+          <span class="live" style="padding-bottom:4px"><span class="dot g"></span> Live · delayed 15m</span>
+        </div>
+      </div>
+      <div style="width:150px;height:44px" data-spark="NVDA" data-up="false" data-w="150" data-h="44"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:180px">
+        <button class="btn btn-primary btn-block">Invest Now</button>
+        <button class="btn btn-soft btn-block">+ Add to Watchlist</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VALURA SIGNALS (the hero) ============ -->
+  <div class="title-row"><div class="section-title"><span class="ic">✦</span> Valura Signals</div>
+    <span class="sub">Three questions every investor asks — answered from live data</span></div>
+  <div class="grid g-3" id="signals" style="margin-bottom:var(--space-6)"></div>
+
+  <!-- ============ ASK VAL ============ -->
+  <div class="val" style="margin-bottom:var(--space-6)">
+    <div class="orb">🧠</div>
+    <div>
+      <div class="who">Val <span class="tag">AI SUMMARY</span></div>
+      <p id="valtake"></p>
+    </div>
+  </div>
+
+  <div class="col-main">
+    <!-- ================= LEFT ================= -->
+    <div class="stack">
+
+      <!-- FAIR VALUE -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">🎯</span> Fair Value</div>
+          <span class="sub">Is it cheap or expensive right now?</span></div>
+        <div class="eyebrow">Wall-street price targets (61 analysts)</div>
+        <div class="rangebar" id="rangebar"></div>
+        <div class="explain"><span class="qi">?</span><div id="fvexplain"></div></div>
+      </section>
+
+      <!-- ANALYST DESK -->
+      <section class="card card-pad">
+        <div class="title-row">
+          <div class="section-title"><span class="ic">📣</span> Analyst Desk</div>
+          <span class="live"><span class="dot g"></span> LIVE · ratings &amp; actions</span>
+        </div>
+        <div class="grid g-2" style="align-items:center;margin-bottom:6px">
+          <div class="center">
+            <div class="eyebrow" style="margin-bottom:8px">Consensus · <span id="consN"></span> analysts</div>
+            <div id="consDonut" style="display:inline-block;position:relative"></div>
+          </div>
+          <div>
+            <div id="consLegend" style="margin-bottom:16px"></div>
+            <div class="eyebrow" style="margin-bottom:8px">Average price target — climbing 📈</div>
+            <div id="targetTrend"></div>
+          </div>
+        </div>
+        <hr class="rule">
+        <div class="title-row" style="margin-bottom:10px">
+          <div class="eyebrow" style="display:flex;align-items:center;gap:8px"><span class="dot g" style="animation:pulse 2s infinite"></span> Latest rating changes</div>
+          <span class="sub" id="actionTally"></span>
+        </div>
+        <div class="tape" id="tape"></div>
+        <p class="side-note" style="margin-top:10px">Source: FMP analyst grades. "Firm" = the covering brokerage (e.g. Morgan Stanley). Individual analyst names require the TipRanks add-on.</p>
+      </section>
+
+      <!-- WASHINGTON WATCH -->
+      <section class="card card-pad">
+        <div class="title-row">
+          <div class="section-title"><span class="ic">🏛️</span> Washington Watch</div>
+          <span class="badge badge-info" id="congressTally"></span>
+        </div>
+        <p class="sub" style="margin:-6px 0 14px">US lawmakers must disclose their trades. Here's who's been trading NVDA — a favourite retail "smart-follow" signal.</p>
+        <div class="tl" id="congress"></div>
+        <p class="side-note" style="margin-top:12px">Source: US Senate & House financial disclosures (public, lagged 30–45 days). Amounts are disclosed as ranges. Not an endorsement or advice.</p>
+      </section>
+
+      <!-- SMART MONEY / 13F -->
+      <section class="card card-pad">
+        <div class="title-row">
+          <div class="section-title"><span class="ic">🐋</span> Smart Money — Institutional Ownership</div>
+          <span class="badge badge-mint" id="instOwn"></span>
+        </div>
+        <p class="sub" style="margin:-6px 0 14px">What the big funds did last quarter (SEC 13F filings). <b id="instHeadline" class="strong"></b></p>
+        <div class="flow" id="instFlow" style="margin-bottom:16px"></div>
+        <div class="grid g-2">
+          <div>
+            <div class="eyebrow" style="margin-bottom:10px">Top holders &amp; how they moved</div>
+            <div id="holders"></div>
+          </div>
+          <div>
+            <div class="eyebrow" style="margin-bottom:10px">Options positioning (Put/Call)</div>
+            <div id="putcall"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSIDER + PEERS side by side -->
+      <div class="grid g-2">
+        <section class="card card-pad">
+          <div class="section-title" style="font-size:var(--text-title);margin-bottom:4px"><span class="ic">👔</span> Insider Pulse</div>
+          <p class="sub" style="margin:0 0 12px">Company insiders — buys vs sells</p>
+          <div class="bars" id="insiderBars" style="height:150px"></div>
+        </section>
+        <section class="card card-pad">
+          <div class="section-title" style="font-size:var(--text-title);margin-bottom:4px"><span class="ic">📈</span> Momentum</div>
+          <p class="sub" style="margin:0 0 12px">Where NVDA sits in its 52-week range</p>
+          <div id="range52"></div>
+        </section>
+      </div>
+
+      <!-- PEERS -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">⚖️</span> Compare with Peers</div>
+          <span class="sub">Same industry · Semiconductors</span></div>
+        <div style="overflow-x:auto"><table class="tbl" id="peers"></table></div>
+      </section>
+
+      <!-- PERFORMANCE -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">📉</span> Performance</div>
+          <div class="tabs" id="rangeTabs"></div></div>
+        <div id="areaWrap"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px" class="sub mono">
+          <span>52w low $157.34</span><span>52w high $236.54</span></div>
+      </section>
+
+      <!-- EARNINGS & REVENUE -->
+      <section class="card card-pad">
+        <div class="section-title" style="margin-bottom:16px"><span class="ic">💵</span> Earnings &amp; Revenue <span class="sub" style="font-weight:400">· trailing, US$B</span></div>
+        <div class="bars" id="earnBars"></div>
+      </section>
+
+      <!-- WHERE THE MONEY COMES FROM -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">🏭</span> Where the Money Comes From</div>
+          <span class="sub">Revenue by segment · FY2026</span></div>
+        <div class="segbar" id="segbar" style="margin-bottom:14px"></div>
+        <div class="meter" id="segMeter"></div>
+        <div class="explain" style="margin-top:16px"><span class="qi">💡</span><div id="segNote"></div></div>
+      </section>
+
+      <!-- ESTIMATES -->
+      <section class="card card-pad">
+        <div class="section-title" style="margin-bottom:16px"><span class="ic">🔮</span> Financial Estimates <span class="sub" style="font-weight:400">· analyst forward, US$B</span></div>
+        <div style="overflow-x:auto"><table class="tbl" id="estimates"></table></div>
+      </section>
+
+      <!-- NEWS -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">📰</span> News</div><a href="#" class="sub">View all</a></div>
+        <div id="news"></div>
+      </section>
+    </div>
+
+    <!-- ================= RIGHT RAIL ================= -->
+    <div class="stack">
+      <section class="card card-pad">
+        <div class="section-title" style="font-size:var(--text-title);margin-bottom:12px"><span class="ic">🏢</span> About</div>
+        <p style="font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--text-body);margin:0" id="about"></p>
+        <hr class="rule">
+        <div class="kv-grid" id="aboutKv" style="border:0"></div>
+      </section>
+
+      <section class="card card-pad">
+        <div class="section-title" style="font-size:var(--text-title);margin-bottom:14px"><span class="ic">📊</span> Key Metrics</div>
+        <div id="vitals"></div>
+      </section>
+
+      <section class="card card-mint card-pad">
+        <div class="eyebrow">Your money, in ₹</div>
+        <p style="font-size:var(--text-sm);color:var(--brand-ink);margin:8px 0 12px;line-height:1.5">One share of NVDA today costs about <b id="oneShare"></b>. A ₹10,000 investment buys roughly <b id="fracShare"></b> shares.</p>
+        <button class="btn btn-primary btn-block">Start a ₹ SIP in NVDA</button>
+        <p class="side-note center" style="margin-top:8px">Fractional investing · FX & fees apply</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div data-footer></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const d = window.NVDA, ccy = "USD";
+  const $ = s => document.querySelector(s);
+
+  // header
+  $("#px").textContent = F.px(d.price);
+  $("#inr").textContent = "≈ " + F.inr(d.price) + " / share";
+  $("#delta").innerHTML = `<span class="delta ${F.signClass(d.changePct)}" style="font-size:var(--text-body)">
+    <span class="arw">${F.arrow(d.changePct)}</span> ${F.pct(d.changePct)} (${F.px(Math.abs(d.change))})</span>`;
+
+  // ---- signals ----
+  const upside = (d.dcf / d.price - 1) * 100;
+  const netAdd = (d.inst.addedPos + d.inst.newPos) - (d.inst.trimmedPos + d.inst.exitedPos);
+  const signals = [
+    { cls: "good", ic: "🎯", lab: "Fair Value", head: F.pct(upside, 1) + " upside",
+      vcol: "var(--positive)", verdict: "Looks undervalued",
+      note: `Cash-flow (DCF) fair value <b>${F.px(d.dcf)}</b> vs price <b>${F.px(d.price)}</b>. Analysts target <b>${F.px(d.targetConsensus)}</b>.` },
+    { cls: "", ic: "🐋", lab: "Smart Money", head: d.inst.holders.toLocaleString() + " funds",
+      vcol: "var(--brand-hover)", verdict: netAdd > 0 ? "Net accumulating" : "Net trimming",
+      note: `Institutions own <b>${d.inst.ownershipPct}%</b> of NVIDIA. Last quarter <b>${(d.inst.addedPos + d.inst.newPos).toLocaleString()}</b> funds added vs <b>${(d.inst.trimmedPos + d.inst.exitedPos).toLocaleString()}</b> trimmed.` },
+    { cls: "good", ic: "❤️", lab: "Financial Health", head: d.analystRating + " · " + d.piotroski + "/9",
+      vcol: "var(--positive)", verdict: "Fortress balance sheet",
+      note: `Piotroski <b>${d.piotroski}/9</b> and Altman-Z <b>${d.altmanZ.toFixed(0)}</b> (>3 is safe). ROE <b>${(d.roe * 100).toFixed(0)}%</b>, almost no debt.` }
+  ];
+  $("#signals").innerHTML = signals.map(s => `<div class="signal ${s.cls}">
+    <div class="lab"><span class="ic">${s.ic}</span> ${s.lab}</div>
+    <div class="headline">${s.head}</div>
+    <div class="verdict" style="color:${s.vcol}">${s.verdict}</div>
+    <div class="note">${s.note}</div></div>`).join("");
+
+  // ---- Ask Val ----
+  $("#valtake").innerHTML = `NVIDIA trades about <b>${F.pct(upside, 0)}</b> under its cash-flow fair value, and <b>${d.inst.holders.toLocaleString()} institutions</b>
+    already own two-thirds of it — with more funds adding than trimming last quarter. Even <b>Nancy Pelosi</b> bought a $250K–$500K stake in January.
+    The balance sheet is pristine (Piotroski <b>${d.piotroski}/9</b>, almost no debt). The catch: a beta of <b>${d.beta}</b> means it swings roughly twice as hard as the market — size the position for the volatility.`;
+
+  // ---- range bar (targets) ----
+  const domMin = Math.min(d.price, d.targetLow) * 0.96, domMax = d.targetHigh * 1.0;
+  const pos = v => ((v - domMin) / (domMax - domMin)) * 100;
+  const clamp = p => Math.max(7, Math.min(93, p));
+  $("#rangebar").innerHTML = `
+    <div class="mk" style="left:${pos(d.price)}%"></div>
+    <div class="lbl" style="left:${clamp(pos(d.price))}%;top:-40px"><b>Now ${F.px(d.price)}</b></div>
+    <div class="lbl" style="left:${pos(d.targetLow)}%">Low<b>${F.px(d.targetLow)}</b></div>
+    <div class="lbl" style="left:${clamp(pos(d.targetConsensus))}%">Avg<b>${F.px(d.targetConsensus)}</b></div>
+    <div class="lbl" style="left:${clamp(pos(d.targetHigh))}%">High<b>${F.px(d.targetHigh)}</b></div>`;
+  $("#fvexplain").innerHTML = `Analysts see <b>${F.pct((d.targetConsensus / d.price - 1) * 100, 0)}</b> to the average target of ${F.px(d.targetConsensus)}. The DCF model (intrinsic value from future cash flows) says ${F.px(d.dcf)}.`;
+
+  // ---- Analyst Desk: consensus donut ----
+  const cons = d.consensus;
+  const consItems = [
+    { k: "Strong Buy", v: cons.strongBuy, col: "var(--green-600)" },
+    { k: "Buy", v: cons.buy, col: "var(--green-400)" },
+    { k: "Hold", v: cons.hold, col: "var(--warning)" },
+    { k: "Sell", v: cons.sell, col: "var(--negative)" },
+    { k: "Strong Sell", v: cons.strongSell, col: "#B4282C" }
+  ];
+  const consTotal = consItems.reduce((s, x) => s + x.v, 0);
+  const buyPct = Math.round((cons.strongBuy + cons.buy) / consTotal * 100);
+  $("#consN").textContent = consTotal;
+  (function () {
+    const size = 172, thick = 24, r = (size - thick) / 2, cx = size / 2, C = 2 * Math.PI * r; let off = 0;
+    const segs = consItems.filter(x => x.v > 0).map(x => { const len = x.v / consTotal * C;
+      const s = `<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${x.col}" stroke-width="${thick}"
+        stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${cx} ${cx})"/>`;
+      off += len; return s; }).join("");
+    $("#consDonut").innerHTML = `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">${segs}</svg>
+      <div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center">
+        <div class="big-num" style="font-size:var(--text-h2);color:var(--brand-hover)">${buyPct}%</div>
+        <div class="sub" style="font-size:var(--text-xs)">rate it Buy+</div></div>`;
+  })();
+  $("#consLegend").innerHTML = consItems.map(x => `<div style="display:flex;align-items:center;gap:8px;padding:3px 0">
+    <span class="dot" style="background:${x.col}"></span>
+    <span class="sub" style="flex:1;color:var(--text-body)">${x.k}</span>
+    <span class="mono strong" style="font-size:var(--text-sm)">${x.v}</span>
+    <span class="sub mono" style="width:44px;text-align:right">${(x.v / consTotal * 100).toFixed(0)}%</span></div>`).join("");
+
+  // ---- targets climbing ----
+  const tt = d.targetTrend, tmax = Math.max(tt.allTime, tt.year, tt.quarter);
+  $("#targetTrend").innerHTML = [["All-time", tt.allTime, tt.allTimeN], ["Last 1 year", tt.year, tt.yearN], ["Last quarter", tt.quarter, tt.quarterN]]
+    .map((r, i) => `<div class="meter" style="margin-bottom:8px"><div class="row">
+      <span class="name">${r[0]} <span class="faint">· ${r[2]}</span></span>
+      <span class="track"><span class="fill" style="width:${(r[1] / tmax) * 100}%;${i === 2 ? '' : 'background:var(--ink-300)'}"></span></span>
+      <span class="pct">$${Math.round(r[1])}</span></div></div>`).join("");
+
+  // ---- live actions tape ----
+  const NOW = new Date(d.actions.asOf);
+  const ago = ds => { const days = Math.round((NOW - new Date(ds)) / 864e5);
+    if (days <= 1) return "1d ago"; if (days < 30) return days + "d ago"; return Math.round(days / 30) + "mo ago"; };
+  const ACT = { upgrade: ["up", "▲ Upgrade"], downgrade: ["down", "▼ Downgrade"], initiate: ["init", "● Initiated"], maintain: ["keep", "= Reiterated"] };
+  $("#actionTally").innerHTML = `<b class="up">${d.actions.up90} upgrade</b> · ${d.actions.down90} downgrades · ${d.actions.reiter90} reiterations (90d)`;
+  $("#tape").innerHTML = d.actions.feed.map((a, i) => {
+    const ac = ACT[a.action]; const changed = a.from !== a.to;
+    return `<div class="act ${i === 0 ? 'fresh' : ''}">
+      <div class="firmava">${a.firm.split(" ").map(w => w[0]).slice(0, 2).join("")}</div>
+      <div><div class="firm">${a.firm} ${i === 0 ? '<span class="newbadge">NEW</span>' : ''}</div>
+        <div class="grade">${changed ? `${a.from} <span class="up">→</span> <b>${a.to}</b>` : `Reaffirmed <b>${a.to}</b>`}</div></div>
+      <div style="text-align:right"><span class="actchip ${ac[0]}">${ac[1]}</span><div class="when">${ago(a.date)}</div></div>
+    </div>`;
+  }).join("");
+
+  // ---- congress ----
+  $("#congressTally").textContent = `${d.congressBuys} buys · ${d.congressSells} sells (6m)`;
+  $("#congress").innerHTML = d.congress.map(c => {
+    const buy = c.type === "Purchase";
+    return `<div class="ev">
+      <div class="ava" style="${c.big ? 'background:var(--surface-mint);color:var(--brand-hover)' : ''}">${c.name.split(" ").map(x => x[0]).slice(0, 2).join("")}</div>
+      <div><div class="nm">${c.name} ${c.big ? '<span class="badge badge-green" style="font-size:9px;padding:2px 7px">BIG BUY</span>' : ''}</div>
+        <div class="meta">${c.role} · ${c.party} · ${c.date}</div></div>
+      <div class="amt"><span class="delta ${buy ? 'up' : 'down'}"><span class="arw">${buy ? '▲' : '▼'}</span>${c.type}</span><div class="meta">${c.amount}</div></div>
+    </div>`;
+  }).join("");
+
+  // ---- 13F flow ----
+  $("#instOwn").textContent = d.inst.ownershipPct + "% institutionally owned";
+  $("#instHeadline").textContent = netAdd > 0 ? `Net +${netAdd.toLocaleString()} funds accumulating` : `Net ${netAdd} funds trimming`;
+  const flow = [["newPos", "New positions", "pos"], ["addedPos", "Added to", "pos"], ["trimmedPos", "Trimmed", "neg"], ["exitedPos", "Sold out", "neg"]];
+  $("#instFlow").innerHTML = flow.map(f => `<div class="cell ${f[2]}"><div class="n">${d.inst[f[0]].toLocaleString()}</div><div class="l">${f[1]}</div></div>`).join("");
+  $("#holders").innerHTML = d.topHolders.map(h => `<div class="asset-row" style="padding:10px 6px">
+      <div class="asset-logo txt" style="width:34px;height:34px;font-size:11px">${h.name.split(" ").map(x=>x[0]).slice(0,2).join("")}</div>
+      <div class="asset-id"><div class="asset-tk" style="font-size:var(--text-sm)">${h.name}</div>
+        <div class="asset-nm">${(h.shares/1e9).toFixed(2)}B shares · ${h.wt}% of fund</div></div>
+      <div class="asset-num"><span class="delta ${F.signClass(h.chg)}" style="font-size:var(--text-xs)">${F.arrow(h.chg)} ${Math.abs(h.chg)}%</span></div>
+    </div>`).join("");
+  const pc = d.inst.putCall, bullish = pc < 1;
+  $("#putcall").innerHTML = `<div class="stat-tile" style="text-align:center">
+      <div class="v" style="font-size:var(--text-h2);color:${bullish ? 'var(--positive)' : 'var(--warning)'}">${pc.toFixed(2)}</div>
+      <div class="k">Put / Call ratio</div>
+      <div class="sub" style="margin-top:8px">${pc < 1 ? "More calls than puts — bullish tilt." : "Slightly more puts — cautious hedging, but easing (was " + d.inst.prevPutCall.toFixed(2) + ")."}</div>
+    </div>`;
+
+  // ---- insider bars ----
+  const imax = Math.max(...d.insider.flatMap(x => [x.a, x.d]));
+  $("#insiderBars").innerHTML = d.insider.map(q => `
+    <div class="bar"><div style="display:flex;gap:4px;align-items:flex-end;height:100%">
+      <div class="col" style="width:14px;height:${(q.a/imax)*100}%;background:var(--grad-brand)" title="Bought"></div>
+      <div class="col dim" style="width:14px;height:${(q.d/imax)*100}%" title="Sold"></div>
+    </div><div class="l">${q.q}</div></div>`).join("")
+    + `<div style="align-self:flex-start;font-size:var(--text-xs)" class="sub">
+        <div><span class="dot g"></span> Bought &nbsp; <span class="dot" style="background:var(--ink-300)"></span> Sold</div></div>`;
+
+  // ---- 52w range ----
+  const rp = ((d.price - d.yearLow) / (d.yearHigh - d.yearLow)) * 100;
+  $("#range52").innerHTML = `<div style="margin-top:26px">
+    <div class="rangebar" style="background:var(--surface-sunken)"><div style="position:absolute;height:100%;left:0;width:${rp}%;border-radius:999px;background:var(--grad-brand)"></div>
+      <div class="mk" style="left:${rp}%"></div>
+      <div class="lbl" style="left:${rp}%;top:-38px"><b>${rp.toFixed(0)}% of range</b></div></div></div>
+    <p class="sub" style="margin-top:22px">Trading <b class="strong">${(((d.price-d.yearLow)/d.yearLow)*100).toFixed(0)}%</b> above its 52-week low and <b class="strong">${(((d.yearHigh-d.price)/d.yearHigh)*100).toFixed(0)}%</b> below its high. Beta ${d.beta} (high volatility).</p>`;
+
+  // ---- peers ----
+  $("#peers").innerHTML = `<thead><tr><th>Company</th><th class="mono">Price</th><th class="mono">1D</th><th class="mono">Mkt Cap</th><th class="mono">P/E</th></tr></thead>
+    <tbody>${d.peers.map(p => `<tr class="${p.me ? 'me' : ''}">
+      <td><div class="co"><div class="lg">${p.sy.slice(0,3)}</div><div><div class="nm">${p.nm}</div><div class="sy">${p.sy}</div></div></div></td>
+      <td class="mono">${F.px(p.price)}</td>
+      <td class="mono ${F.signClass(p.chg)}">${F.pct(p.chg)}</td>
+      <td class="mono">${F.money(p.mcap)}</td>
+      <td class="mono">${p.pe}×</td></tr>`).join("")}</tbody>`;
+
+  // ---- performance ----
+  const ranges = ["1M", "3M", "6M", "1Y", "3Y", "All"];
+  $("#rangeTabs").innerHTML = ranges.map((r, i) => `<button class="tab ${r === '6M' ? 'active' : ''}" data-r="${r}">${r}</button>`).join("");
+  function drawArea(r) { window.areaChart($("#areaWrap"), d.symbol, d.yearLow, d.yearHigh, d.price, { range: r }); }
+  drawArea("6M");
+  $("#rangeTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return;
+    $("#rangeTabs").querySelectorAll(".tab").forEach(t => t.classList.remove("active")); b.classList.add("active"); drawArea(b.dataset.r); });
+
+  // ---- earnings bars ----
+  const e = d.earn, emax = Math.max(e.revenue, e.cogs, e.grossProfit, e.otherExp, e.earnings);
+  const ebars = [["Revenue", e.revenue], ["Cost of Goods", e.cogs], ["Gross Profit", e.grossProfit], ["Other Exp.", e.otherExp], ["Earnings", e.earnings]];
+  $("#earnBars").innerHTML = ebars.map(b => `<div class="bar">
+    <div class="v">${b[1].toFixed(1)}B</div><div class="col" style="height:${(b[1]/emax)*100}%"></div><div class="l">${b[0]}</div></div>`).join("");
+
+  // ---- revenue segments (where the money comes from) ----
+  const seg = d.segments, segTotal = seg.reduce((s, x) => s + x.v, 0), segMax = seg[0].v, segPal = window.PAL;
+  $("#segbar").innerHTML = seg.map((x, i) => { const pct = x.v / segTotal * 100;
+    return `<div class="seg" style="width:${pct}%;background:${segPal[i]}" title="${x.s} · ${pct.toFixed(1)}%">${pct > 9 ? pct.toFixed(0) + '%' : ''}</div>`; }).join("");
+  $("#segMeter").innerHTML = seg.map((x, i) => { const pct = x.v / segTotal * 100;
+    return `<div class="row"><span class="name">${x.s}${x.note ? ` <span class="faint">· ${x.note}</span>` : ''}</span>
+      <span class="track"><span class="fill" style="width:${(x.v / segMax) * 100}%;background:${segPal[i]}"></span></span>
+      <span class="pct">${pct.toFixed(1)}%</span></div>`; }).join("");
+  const dcg = d.dataCenterGrowth, dcPct = (seg[0].v / segTotal * 100).toFixed(0);
+  $("#segNote").innerHTML = `<b>Data Center — its AI chips — is ${dcPct}% of all revenue</b>, up from a sliver three years ago: $${dcg[0].v}B (${dcg[0].fy}) → $${dcg[dcg.length - 1].v}B (${dcg[dcg.length - 1].fy}). In effect NVIDIA is now an AI-infrastructure company that also happens to make gaming cards.`;
+
+  // ---- estimates ----
+  $("#estimates").innerHTML = `<thead><tr><th>Metric</th><th class="mono">Low</th><th class="mono">High</th><th class="mono">Average</th></tr></thead>
+    <tbody>${d.est.map(x => `<tr><td>${x.m}</td><td class="mono muted">$${x.lo}B</td><td class="mono muted">$${x.hi}B</td><td class="mono strong">$${x.avg}B</td></tr>`).join("")}</tbody>`;
+
+  // ---- news ----
+  $("#news").innerHTML = d.news.map(n => `<a href="#" class="asset-row" style="padding:14px 6px">
+    <div class="asset-logo txt" style="background:var(--surface-sunken);color:var(--text-muted)">📄</div>
+    <div class="asset-id"><div class="asset-tk" style="font-size:var(--text-sm);white-space:normal">${n.t}</div>
+      <div class="asset-nm">${n.src} · ${n.ago}</div></div></a>`).join("");
+
+  // ---- about + vitals ----
+  $("#about").textContent = d.desc;
+  $("#aboutKv").innerHTML = [["CEO", d.ceo], ["Employees", d.employees.toLocaleString()], ["Founded", d.founded], ["Sector", d.sector]]
+    .map(k => `<div class="kv"><span class="k">${k[0]}</span><span class="v sm">${k[1]}</span></div>`).join("");
+  const vit = [["Market Cap", F.money(d.marketCap)], ["P/E", d.pe + "×"], ["Sector P/E", d.sectorPe + "×"],
+    ["EPS", "$" + d.eps], ["ROCE", (d.roce * 100).toFixed(1) + "%"], ["ROE", (d.roe * 100).toFixed(0) + "%"],
+    ["D/E", d.de], ["Gross Margin", (d.grossMargin * 100).toFixed(0) + "%"], ["Net Margin", (d.netMargin * 100).toFixed(0) + "%"],
+    ["FCF Yield", (d.fcfYield * 100).toFixed(1) + "%"], ["EV/EBITDA", d.evEbitda.toFixed(1) + "×"], ["Beta", d.beta]];
+  $("#vitals").innerHTML = `<div class="kv-grid">${vit.map(v => `<div class="kv"><span class="k">${v[0]}</span><span class="v">${v[1]}</span></div>`).join("")}</div>`;
+
+  // ---- ₹ card ----
+  $("#oneShare").textContent = F.inr(d.price);
+  $("#fracShare").textContent = (10000 / (d.price * window.FX.USD)).toFixed(3);
+})();
+</script>
+</body>
+</html>

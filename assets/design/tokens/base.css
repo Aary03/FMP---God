@@ -1,0 +1,45 @@
+/* ===========================================================================
+   Valura.Ai — Base / reset
+   Light, opt-in resets and a few element defaults. Token-driven.
+   =========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  color: var(--text-body);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* tabular figures everywhere numbers matter */
+.tnum, .price, .pct { font-variant-numeric: tabular-nums; }
+
+/* headings inherit display family */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--text-strong);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  margin: 0;
+}
+
+a { color: var(--text-link); text-decoration: none; }
+
+/* eyebrow / label utility */
+.eyebrow {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* market direction helpers */
+.up   { color: var(--positive); }
+.down { color: var(--negative); }
+
+::selection { background: var(--green-200); color: var(--green-900); }

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invesco QQQ · Valura.Ai</title>
+<link rel="icon" href="assets/design/assets/logo-valura-icon-gradient.png">
+<link rel="stylesheet" href="assets/design/styles.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div data-topbar="markets"></div>
+
+<main class="container-wide" style="padding-top:var(--space-6);padding-bottom:var(--space-8)">
+  <div class="sub" style="margin-bottom:var(--space-4)"><a href="index.html">Markets</a> › <a href="index.html">ETFs</a> › <b class="strong">QQQ</b></div>
+
+  <!-- HEADER -->
+  <section class="card card-pad" style="margin-bottom:var(--space-6)">
+    <div class="assethead">
+      <div class="logo txt">QQQ</div>
+      <div style="flex:1;min-width:220px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <h1 style="font-size:var(--text-h3)">Invesco QQQ Trust</h1>
+          <span class="badge badge-outline mono">QQQ · NASDAQ</span>
+          <span class="badge badge-mint">ETF · Nasdaq-100</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:14px;margin-top:12px;flex-wrap:wrap">
+          <div class="px-big" id="px"></div><div id="delta"></div>
+          <div class="inr" id="inr" style="padding-bottom:3px"></div>
+        </div>
+      </div>
+      <div style="width:150px;height:44px" data-spark="QQQ" data-up="false" data-w="150" data-h="44"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:180px">
+        <button class="btn btn-primary btn-block">Invest Now</button>
+        <button class="btn btn-soft btn-block">+ Add to Watchlist</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNALS -->
+  <div class="title-row"><div class="section-title"><span class="ic">✦</span> Valura Signals</div>
+    <span class="sub">What matters most when you buy a fund</span></div>
+  <div class="grid g-3" id="signals" style="margin-bottom:var(--space-6)"></div>
+
+  <!-- ASK VAL -->
+  <div class="val" style="margin-bottom:var(--space-6)">
+    <div class="orb">🧠</div><div><div class="who">Val <span class="tag">AI SUMMARY</span></div><p id="valtake"></p></div>
+  </div>
+
+  <div class="col-main">
+    <div class="stack">
+      <!-- WHAT'S INSIDE -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">🧩</span> What's Inside</div>
+          <span class="badge badge-warn" id="concentration"></span></div>
+        <div class="grid g-2" style="align-items:center">
+          <div class="center">
+            <div id="sectorDonut" style="display:inline-block;position:relative"></div>
+            <div class="sub" style="margin-top:6px">10 sectors · <b class="strong" id="hc"></b> holdings</div>
+          </div>
+          <div class="meter" id="sectorMeter"></div>
+        </div>
+      </section>
+
+      <!-- TOP HOLDINGS -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">🏆</span> Top 10 Holdings</div>
+          <span class="sub">Top 10 = <b class="strong" id="top10"></b> of the fund</span></div>
+        <div class="meter" id="holdMeter"></div>
+        <div class="explain" style="margin-top:16px"><span class="qi">💡</span><div id="overlapNote"></div></div>
+      </section>
+
+      <!-- COST -->
+      <section class="card card-pad">
+        <div class="section-title" style="margin-bottom:16px"><span class="ic">💰</span> The Cost of Owning It</div>
+        <div class="grid g-3">
+          <div class="stat-tile center"><div class="v" id="ter"></div><div class="k">Expense ratio (TER)</div></div>
+          <div class="stat-tile center"><div class="v" id="terRupee"></div><div class="k">Per year on ₹1,00,000</div></div>
+          <div class="stat-tile center"><div class="v" id="ter10y"></div><div class="k">Drag over 10 yrs on ₹1L*</div></div>
+        </div>
+        <p class="side-note" style="margin-top:10px">*Simple estimate = TER × years, before compounding. A low TER is one of the few things about investing you can control.</p>
+      </section>
+
+      <!-- PEERS -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">⚖️</span> Similar Funds</div>
+          <span class="sub">Same theme · US tech / large-cap growth</span></div>
+        <div style="overflow-x:auto"><table class="tbl" id="peers"></table></div>
+      </section>
+
+      <!-- PERFORMANCE -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">📉</span> Performance</div>
+          <div class="tabs" id="rangeTabs"></div></div>
+        <div id="areaWrap"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px" class="sub mono">
+          <span>52w low $549.58</span><span>52w high $748.65</span></div>
+      </section>
+
+      <!-- NEWS -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">📰</span> News</div></div>
+        <div id="news"></div>
+      </section>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="stack">
+      <section class="card card-pad">
+        <div class="section-title" style="font-size:var(--text-title);margin-bottom:12px"><span class="ic">🏢</span> About this fund</div>
+        <p style="font-size:var(--text-sm);line-height:var(--leading-relaxed);margin:0" id="about"></p>
+        <hr class="rule">
+        <div id="facts"></div>
+      </section>
+      <section class="card card-mint card-pad">
+        <div class="eyebrow">In ₹ terms</div>
+        <p style="font-size:var(--text-sm);color:var(--brand-ink);margin:8px 0 12px;line-height:1.5">
+          One unit costs about <b id="oneUnit"></b>. Buy fractionally from any amount — a ₹25,000 SIP buys the whole Nasdaq-100 in one click.</p>
+        <button class="btn btn-primary btn-block">Start a ₹ SIP</button>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div data-footer></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const d = window.QQQ, $ = s => document.querySelector(s);
+  $("#px").textContent = F.px(d.price);
+  $("#inr").textContent = "≈ " + F.inr(d.price) + " / unit";
+  $("#delta").innerHTML = `<span class="delta ${F.signClass(d.changePct)}" style="font-size:var(--text-body)"><span class="arw">${F.arrow(d.changePct)}</span> ${F.pct(d.changePct)} (${F.px(Math.abs(d.change))})</span>`;
+
+  // signals
+  const terRupee = Math.round(d.expense / 100 * 100000);
+  $("#signals").innerHTML = [
+    { cls: "good", ic: "💰", lab: "Cost", head: d.expense + "%", vcol: "var(--positive)", verdict: "Low cost",
+      note: `You pay about <b>₹${terRupee}/year</b> for every ₹1,00,000 invested. Cheaper than most active funds.` },
+    { cls: "warn", ic: "🧩", lab: "Concentration", head: d.top10 + "%", vcol: "#9A6212", verdict: "Top-heavy",
+      note: `The 10 biggest holdings are <b>${d.top10}%</b> of the fund, and <b>${d.sectors[0].w}%</b> sits in Technology. Great in a boom, bumpy in a tech sell-off.` },
+    { cls: "good", ic: "📈", lab: "Track record", head: "+" + d.ret1y + "%", vcol: "var(--positive)", verdict: "1-year return",
+      note: `Tracks the <b>${d.index}</b> — the 100 biggest non-financial Nasdaq names. ${d.holdingsCount} holdings, $${(d.aum/1e9).toFixed(0)}B in assets.` }
+  ].map(s => `<div class="signal ${s.cls}"><div class="lab"><span class="ic">${s.ic}</span> ${s.lab}</div>
+    <div class="headline">${s.head}</div><div class="verdict" style="color:${s.vcol}">${s.verdict}</div><div class="note">${s.note}</div></div>`).join("");
+
+  $("#valtake").innerHTML = `QQQ is the simplest way to own America's tech giants — <b>NVIDIA, Apple, Microsoft, Amazon</b> and the rest of the Nasdaq-100 — in one <b>${d.expense}% </b> fund.
+    Just know it's a <b>concentrated</b> bet: ${d.sectors[0].w}% is technology and the top 10 names are ${d.top10}% of the whole thing. If you already own those stocks directly, you're doubling up.`;
+
+  // sector donut + meter
+  const dn = window.donut(d.sectors, "w", "s", 190, 26);
+  $("#sectorDonut").innerHTML = dn.svg + `<div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center">
+    <div class="big-num" style="font-size:var(--text-h3)">${d.sectors[0].w}%</div><div class="sub" style="font-size:var(--text-xs)">Technology</div></div>`;
+  $("#hc").textContent = d.holdingsCount;
+  $("#sectorMeter").innerHTML = d.sectors.slice(0, 7).map((s, i) => `<div class="row">
+    <span class="name">${s.s}</span>
+    <span class="track"><span class="fill" style="width:${(s.w / d.sectors[0].w) * 100}%;background:${window.PAL[i]}"></span></span>
+    <span class="pct">${s.w}%</span></div>`).join("");
+
+  // holdings
+  $("#top10").textContent = d.top10 + "%";
+  const hmax = d.holdings[0].w;
+  $("#holdMeter").innerHTML = d.holdings.map(h => `<div class="row">
+    <span class="name"><b class="strong">${h.sy}</b> · ${h.nm}</span>
+    <span class="track"><span class="fill" style="width:${(h.w / hmax) * 100}%"></span></span>
+    <span class="pct">${h.w}%</span></div>`).join("");
+  $("#overlapNote").innerHTML = `<b>Heads-up on overlap:</b> QQQ's biggest holdings are NVIDIA (${d.holdings[0].w}%) and Apple (${d.holdings[1].w}%). If you also hold those as individual stocks — or own an S&P 500 fund — a lot of your portfolio is riding on the same few companies.`;
+
+  // cost
+  $("#ter").textContent = d.expense + "%";
+  $("#terRupee").textContent = "₹" + terRupee;
+  $("#ter10y").textContent = "≈ ₹" + (terRupee * 10).toLocaleString("en-IN");
+
+  // peers
+  $("#peers").innerHTML = `<thead><tr><th>Fund</th><th class="mono">TER</th><th class="mono">AUM $B</th><th class="mono">1Y</th></tr></thead>
+    <tbody>${d.peers.map(p => `<tr class="${p.me ? 'me' : ''}">
+      <td><div class="co"><div class="lg">${p.sy.slice(0,3)}</div><div><div class="nm">${p.nm}</div><div class="sy">${p.sy}</div></div></div></td>
+      <td class="mono">${p.exp}%</td><td class="mono">$${p.aum}B</td><td class="mono up">+${p.ret}%</td></tr>`).join("")}</tbody>`;
+
+  // performance
+  const ranges = ["1M", "3M", "6M", "1Y", "3Y", "All"];
+  $("#rangeTabs").innerHTML = ranges.map(r => `<button class="tab ${r === '1Y' ? 'active' : ''}" data-r="${r}">${r}</button>`).join("");
+  const draw = r => window.areaChart($("#areaWrap"), d.symbol, d.yearLow, d.yearHigh, d.price, { range: r });
+  draw("1Y");
+  $("#rangeTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return;
+    $("#rangeTabs").querySelectorAll(".tab").forEach(t => t.classList.remove("active")); b.classList.add("active"); draw(b.dataset.r); });
+
+  // news
+  $("#news").innerHTML = d.news.map(n => `<a href="#" class="asset-row" style="padding:14px 6px">
+    <div class="asset-logo txt" style="background:var(--surface-sunken);color:var(--text-muted)">📄</div>
+    <div class="asset-id"><div class="asset-tk" style="font-size:var(--text-sm);white-space:normal">${n.t}</div>
+      <div class="asset-nm">${n.src} · ${n.ago}</div></div></a>`).join("");
+
+  // about + facts
+  $("#about").textContent = d.desc;
+  $("#facts").innerHTML = `<div class="kv-grid">${[["Issuer", d.issuer], ["Index", d.index], ["Domicile", d.domicile + " 🇺🇸"],
+    ["Expense ratio", d.expense + "%"], ["AUM", F.money(d.aum)], ["Holdings", d.holdingsCount],
+    ["Inception", d.inception], ["ISIN", d.isin]].map(k => `<div class="kv"><span class="k">${k[0]}</span><span class="v sm">${k[1]}</span></div>`).join("")}</div>`;
+  $("#oneUnit").textContent = F.inr(d.price);
+  $("#concentration").textContent = d.sectors[0].w + "% in Technology";
+})();
+</script>
+</body>
+</html>

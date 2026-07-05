@@ -1,0 +1,74 @@
+/* ===========================================================================
+   Valura.Ai — Color tokens
+   Brand: vivid emerald green + dark teal-green "ink". Cool off-white surfaces.
+   Base ramps first, then semantic aliases.
+   =========================================================================== */
+:root {
+  /* --- Brand green ramp ------------------------------------------------- */
+  --green-50:  #EDFBF3;
+  --green-100: #D2F4E0;
+  --green-200: #A6E8C2;
+  --green-300: #6FD49C;
+  --green-400: #34BD73;
+  --green-500: #02A24B;   /* PRIMARY brand green */
+  --green-600: #018F42;
+  --green-700: #0B7038;
+  --green-800: #0C4F2C;
+  --green-900: #0A2A26;   /* dark teal-green "ink" (dark buttons, dark sections) */
+
+  /* --- Neutral / ink ramp (cool, faintly green-grey) -------------------- */
+  --ink-900: #0C1B16;     /* primary text */
+  --ink-800: #1E2C27;
+  --ink-700: #33403B;
+  --ink-600: #4B5A53;
+  --ink-500: #5B6B64;     /* secondary text */
+  --ink-400: #8A968F;     /* muted / placeholder */
+  --ink-300: #C6CDCA;     /* strong border */
+  --ink-200: #E2E7E4;     /* hairline border */
+  --ink-100: #EFF2F0;     /* subtle fill */
+  --ink-50:  #F5F7F8;     /* page background */
+  --white:   #FFFFFF;
+
+  /* --- Brand gradient (app icon / hero) --------------------------------- */
+  --grad-brand:  linear-gradient(150deg, #3CC56F 0%, #11A14C 55%, #0B8C40 100%); /* @kind color */
+  --grad-mint:   linear-gradient(160deg, #FFFFFF 0%, #ECFBF2 100%); /* @kind color */
+  --grad-ink:    linear-gradient(160deg, #0E342C 0%, #0A2420 100%); /* @kind color */
+  /* protection scrim over imagery */
+  --grad-scrim:  linear-gradient(180deg, rgba(10,42,38,0) 0%, rgba(10,42,38,0.72) 100%); /* @kind color */
+
+  /* --- Semantic: market data ------------------------------------------- */
+  --positive:        #02A24B;   /* gains, up */
+  --positive-soft:   #EDFBF3;
+  --negative:        #E5484D;   /* losses, down */
+  --negative-soft:   #FDECEC;
+  --warning:         #E8A33D;
+  --warning-soft:    #FBF1E0;
+  --info:            #2D7FF9;
+  --info-soft:       #EAF1FE;
+
+  /* --- Semantic aliases (use these in components) ----------------------- */
+  --brand:           var(--green-500);
+  --brand-hover:     var(--green-600);
+  --brand-press:     var(--green-700);
+  --brand-ink:       var(--green-900);
+
+  --text-strong:     var(--ink-900);
+  --text-body:       var(--ink-700);
+  --text-muted:      var(--ink-500);
+  --text-faint:      var(--ink-400);
+  --text-on-brand:   #FFFFFF;
+  --text-on-ink:     #EAF4EE;
+  --text-link:       var(--green-600);
+
+  --surface-page:    var(--ink-50);
+  --surface-card:    var(--white);
+  --surface-sunken:  var(--ink-100);
+  --surface-mint:    var(--green-50);
+  --surface-brand:   var(--green-500);
+  --surface-ink:     var(--green-900);
+
+  --border-hairline: var(--ink-200);
+  --border-strong:   var(--ink-300);
+  --border-brand:    var(--green-200);
+  --focus-ring:      rgba(2,162,75,0.35);
+}

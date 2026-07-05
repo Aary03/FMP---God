@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanguard FTSE Emerging Markets UCITS · Valura.Ai</title>
+<link rel="icon" href="assets/design/assets/logo-valura-icon-gradient.png">
+<link rel="stylesheet" href="assets/design/styles.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div data-topbar="markets"></div>
+
+<main class="container-wide" style="padding-top:var(--space-6);padding-bottom:var(--space-8)">
+  <div class="sub" style="margin-bottom:var(--space-4)"><a href="index.html">Markets</a> › <a href="index.html">UCITS ETFs</a> › <b class="strong">VFEM</b></div>
+
+  <!-- HEADER -->
+  <section class="card card-pad" style="margin-bottom:var(--space-6)">
+    <div class="assethead">
+      <div class="logo txt">EM</div>
+      <div style="flex:1;min-width:220px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <h1 style="font-size:var(--text-h3)">Vanguard FTSE Emerging Markets</h1>
+          <span class="badge badge-outline mono">VFEM · LSE</span>
+          <span class="badge badge-ink">UCITS · Ireland 🇮🇪</span>
+          <span class="badge badge-mint">🇮🇳 14.7% India</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:14px;margin-top:12px;flex-wrap:wrap">
+          <div class="px-big" id="px"></div><div id="delta"></div>
+          <div class="inr" id="inr" style="padding-bottom:3px"></div>
+        </div>
+      </div>
+      <div style="width:150px;height:44px" data-spark="VFEM.L" data-up="true" data-w="150" data-h="44"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:180px">
+        <button class="btn btn-primary btn-block">Invest Now</button>
+        <button class="btn btn-soft btn-block">+ Add to Watchlist</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNALS -->
+  <div class="title-row"><div class="section-title"><span class="ic">✦</span> Valura Signals</div>
+    <span class="sub">Built for the questions Indian investors actually ask</span></div>
+  <div class="grid g-3" id="signals" style="margin-bottom:var(--space-6)"></div>
+
+  <!-- ASK VAL -->
+  <div class="val" style="margin-bottom:var(--space-6)">
+    <div class="orb">🧠</div><div><div class="who">Val <span class="tag">AI SUMMARY</span></div><p id="valtake"></p></div>
+  </div>
+
+  <div class="col-main">
+    <div class="stack">
+      <!-- INDIA INSIDE (hero) -->
+      <section class="card card-pad" style="border-color:var(--border-brand)">
+        <div class="title-row"><div class="section-title"><span class="ic">🇮🇳</span> Your India Inside</div>
+          <span class="badge badge-green" id="indiaBadge"></span></div>
+        <div class="grid g-2" style="align-items:center">
+          <div>
+            <p class="sub" style="margin:0 0 14px">This global fund isn't "foreign" money leaving India — <b class="strong">₹14.72 of every ₹100</b> comes right back home into Indian champions. Here's who you own:</p>
+            <div class="meter" id="indiaMeter"></div>
+          </div>
+          <div class="center card-mint card" style="padding:var(--space-6)">
+            <div class="eyebrow">India allocation</div>
+            <div class="big-num" style="font-size:52px;color:var(--brand)" id="indiaBig"></div>
+            <div class="sub">of the whole fund · <b class="strong">3rd largest</b> country</div>
+            <hr class="rule">
+            <p class="side-note" style="text-align:left">On a ₹1,00,000 investment, about <b class="strong" id="indiaRupee"></b> is invested in Indian companies like Reliance, HDFC Bank &amp; ICICI — the rest gives you Taiwan, China &amp; the wider EM growth story.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COUNTRY MIX -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">🌏</span> Where in the World</div>
+          <span class="sub">24 emerging markets</span></div>
+        <div class="grid g-2" style="align-items:center">
+          <div class="center"><div id="countryDonut" style="display:inline-block;position:relative"></div></div>
+          <div class="meter" id="countryMeter"></div>
+        </div>
+      </section>
+
+      <!-- WHAT'S INSIDE -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">🏆</span> Top Holdings</div>
+          <span class="sub"><b class="strong" id="hc"></b> companies in total</span></div>
+        <div style="overflow-x:auto"><table class="tbl" id="holdings"></table></div>
+      </section>
+
+      <!-- UCITS EXPLAINER -->
+      <section class="card card-ink card-pad">
+        <div class="section-title" style="color:#fff;margin-bottom:8px"><span class="ic" style="background:rgba(255,255,255,.14);color:#fff">🎓</span> What's a "UCITS" ETF — and why it's on Valura</div>
+        <div class="grid g-3" style="margin-top:16px">
+          <div><div class="eyebrow" style="color:#8FD3AC">The standard</div><p style="color:#DCEFE4;font-size:var(--text-sm);margin:6px 0 0;line-height:1.55">UCITS is Europe's gold-standard fund rulebook — strict diversification, custody and disclosure. It's the wrapper most global brokers (and GIFT-City feeder routes) let you buy.</p></div>
+          <div><div class="eyebrow" style="color:#8FD3AC">Why it suits you</div><p style="color:#DCEFE4;font-size:var(--text-sm);margin:6px 0 0;line-height:1.55">Irish-domiciled UCITS often carry a friendlier withholding-tax treaty and no US estate-tax exposure vs a US ETF — useful for non-US investors.</p></div>
+          <div><div class="eyebrow" style="color:#8FD3AC">Distributing</div><p style="color:#DCEFE4;font-size:var(--text-sm);margin:6px 0 0;line-height:1.55">This share class <b style="color:#fff">pays out dividends</b> to you in cash. An "Accumulating" version would reinvest them automatically instead.</p></div>
+        </div>
+      </section>
+
+      <!-- PEERS SAME THEME -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">⚖️</span> Peers in the Same Theme</div>
+          <span class="sub">Other Emerging-Market UCITS ETFs</span></div>
+        <div style="overflow-x:auto"><table class="tbl" id="peers"></table></div>
+        <div class="explain" style="margin-top:14px"><span class="qi">💡</span><div id="peerNote"></div></div>
+      </section>
+
+      <!-- PERFORMANCE -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">📉</span> Performance</div>
+          <div class="tabs" id="rangeTabs"></div></div>
+        <div id="areaWrap"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px" class="sub mono">
+          <span>52w low $49.54</span><span>52w high $63.82</span></div>
+      </section>
+
+      <!-- NEWS -->
+      <section class="card card-pad">
+        <div class="title-row"><div class="section-title"><span class="ic">📰</span> News</div></div>
+        <div id="news"></div>
+      </section>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="stack">
+      <section class="card card-pad">
+        <div class="section-title" style="font-size:var(--text-title);margin-bottom:12px"><span class="ic">🏢</span> About this fund</div>
+        <p style="font-size:var(--text-sm);line-height:var(--leading-relaxed);margin:0" id="about"></p>
+        <hr class="rule">
+        <div id="facts"></div>
+      </section>
+
+      <section class="card card-pad">
+        <div class="section-title" style="font-size:var(--text-title);margin-bottom:12px"><span class="ic">🛒</span> Where you can buy it</div>
+        <p class="sub" style="margin:-4px 0 12px">Same fund (ISIN <span class="mono">IE00B3VVMM84</span>), listed on several exchanges &amp; currencies:</p>
+        <div id="listings"></div>
+      </section>
+
+      <section class="card card-mint card-pad">
+        <div class="eyebrow">In ₹ terms</div>
+        <p style="font-size:var(--text-sm);color:var(--brand-ink);margin:8px 0 12px;line-height:1.5">
+          One unit ≈ <b id="oneUnit"></b>. Start from any amount — a ₹5,000 SIP gives you 2,300 EM companies, ~14.7% back into India.</p>
+        <button class="btn btn-primary btn-block">Start a ₹ SIP</button>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div data-footer></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const d = window.UCITS, $ = s => document.querySelector(s), ccy = "USD";
+  $("#px").textContent = F.px(d.price);
+  $("#inr").textContent = "≈ " + F.inr(d.price) + " / unit";
+  $("#delta").innerHTML = `<span class="delta ${F.signClass(d.changePct)}" style="font-size:var(--text-body)"><span class="arw">${F.arrow(d.changePct)}</span> ${F.pct(d.changePct)} (${F.px(Math.abs(d.change))})</span>`;
+
+  // signals
+  $("#signals").innerHTML = [
+    { cls: "good", ic: "🇮🇳", lab: "India Exposure", head: d.indiaWeight + "%", vcol: "var(--brand)", verdict: "3rd-largest country",
+      note: `You own <b>Reliance, HDFC Bank, ICICI</b> and 200+ Indian names — <b>${d.indiaWeight}%</b> of the fund comes home.` },
+    { cls: "good", ic: "💰", lab: "Cost", head: d.expense + "%", vcol: "var(--positive)", verdict: "Ultra low cost",
+      note: `About <b>₹${Math.round(d.expense/100*100000)}/year</b> per ₹1,00,000 — for a professionally-run, 2,300-stock portfolio.` },
+    { cls: "", ic: "🌏", lab: "Diversification", head: d.holdingsCount.toLocaleString(), vcol: "var(--brand-hover)", verdict: "24 markets, 1 click",
+      note: `Taiwan, China, India, Brazil &amp; more in a single Ireland-domiciled UCITS fund. Physically replicated.` }
+  ].map(s => `<div class="signal ${s.cls}"><div class="lab"><span class="ic">${s.ic}</span> ${s.lab}</div>
+    <div class="headline">${s.head}</div><div class="verdict" style="color:${s.vcol}">${s.verdict}</div><div class="note">${s.note}</div></div>`).join("");
+
+  $("#valtake").innerHTML = `Think of VFEM as "emerging markets in one ticket." For a rock-bottom <b>${d.expense}%</b> fee you get ~2,300 companies across 24 countries — led by <b>TSMC</b>, and with <b>${d.indiaWeight}% sitting in India</b> (Reliance, HDFC Bank, ICICI). It's an Irish <b>UCITS</b>, which usually means friendlier tax treatment for non-US investors than a US ETF. A simple, tax-smart way to own the growth story next door.`;
+
+  // india
+  $("#indiaBadge").textContent = d.indiaWeight + "% comes home to India";
+  $("#indiaBig").textContent = d.indiaWeight + "%";
+  $("#indiaRupee").textContent = "₹" + Math.round(d.indiaWeight / 100 * 100000).toLocaleString("en-IN");
+  const imax = d.indiaHoldings[0].w;
+  $("#indiaMeter").innerHTML = d.indiaHoldings.map(h => `<div class="row hl">
+    <span class="name">${h.nm}</span>
+    <span class="track"><span class="fill" style="width:${(h.w / imax) * 100}%"></span></span>
+    <span class="pct">${h.w}%</span></div>`).join("");
+
+  // country donut + meter
+  const dn = window.donut(d.countries, "w", "c", 190, 26);
+  $("#countryDonut").innerHTML = dn.svg + `<div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center">
+    <div class="big-num" style="font-size:var(--text-h4)">24</div><div class="sub" style="font-size:var(--text-xs)">markets</div></div>`;
+  const cmax = d.countries[0].w;
+  $("#countryMeter").innerHTML = d.countries.slice(0, 8).map((c, i) => `<div class="row ${c.hl ? 'hl' : ''}">
+    <span class="name">${c.hl ? '🇮🇳 ' : ''}${c.c}</span>
+    <span class="track"><span class="fill" style="width:${(c.w / cmax) * 100}%;background:${c.hl ? '' : window.PAL[i]}"></span></span>
+    <span class="pct">${c.w}%</span></div>`).join("");
+
+  // holdings
+  $("#hc").textContent = d.holdingsCount.toLocaleString();
+  $("#holdings").innerHTML = `<thead><tr><th>Company</th><th>Country</th><th class="mono">Weight</th></tr></thead>
+    <tbody>${d.holdings.map(h => `<tr class="${h.ind ? 'me' : ''}">
+      <td><div class="co"><div class="lg">${h.sy.replace(/\..*/,'').slice(0,3)}</div><div><div class="nm">${h.nm}</div><div class="sy">${h.sy}</div></div></div></td>
+      <td>${h.ind ? '🇮🇳 ' : ''}${h.cty}</td><td class="mono strong">${h.w}%</td></tr>`).join("")}</tbody>`;
+
+  // peers
+  $("#peers").innerHTML = `<thead><tr><th>Fund</th><th class="mono">TER</th><th class="mono">AUM $B</th><th class="mono">Holdings</th><th class="mono">🇮🇳 India</th><th class="mono">1Y</th></tr></thead>
+    <tbody>${d.peers.map(p => `<tr class="${p.me ? 'me' : ''}">
+      <td><div class="co"><div class="lg">${p.sy.slice(0,3)}</div><div><div class="nm">${p.nm}</div><div class="sy">${p.sy}</div></div></div></td>
+      <td class="mono">${p.exp}%</td><td class="mono">$${p.aum}B</td><td class="mono">${p.holds.toLocaleString()}</td>
+      <td class="mono strong">${p.india}%</td><td class="mono up">+${p.ret}%</td></tr>`).join("")}</tbody>`;
+  $("#peerNote").innerHTML = `<b>How to read this:</b> all four own emerging markets, but they differ. <b>iShares EIMI</b> holds more stocks (incl. small-caps) and slightly more India; <b>Vanguard VFEM</b> is the cheapest large option. More India % = more of your money in the home market.`;
+
+  // performance
+  const ranges = ["1M", "3M", "6M", "1Y", "3Y", "All"];
+  $("#rangeTabs").innerHTML = ranges.map(r => `<button class="tab ${r === '1Y' ? 'active' : ''}" data-r="${r}">${r}</button>`).join("");
+  const draw = r => window.areaChart($("#areaWrap"), d.symbol, d.yearLow, d.yearHigh, d.price, { range: r });
+  draw("1Y");
+  $("#rangeTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return;
+    $("#rangeTabs").querySelectorAll(".tab").forEach(t => t.classList.remove("active")); b.classList.add("active"); draw(b.dataset.r); });
+
+  // news
+  $("#news").innerHTML = d.news.map(n => `<a href="#" class="asset-row" style="padding:14px 6px">
+    <div class="asset-logo txt" style="background:var(--surface-sunken);color:var(--text-muted)">📄</div>
+    <div class="asset-id"><div class="asset-tk" style="font-size:var(--text-sm);white-space:normal">${n.t}</div>
+      <div class="asset-nm">${n.src} · ${n.ago}</div></div></a>`).join("");
+
+  // about + facts + listings
+  $("#about").textContent = d.desc;
+  $("#facts").innerHTML = `<div class="kv-grid">${[["Issuer", d.issuer], ["Domicile", d.domicile + " 🇮🇪"], ["Index", d.index],
+    ["Structure", "UCITS"], ["Share class", d.ucitsClass], ["Replication", d.replication],
+    ["Expense ratio", d.expense + "%"], ["AUM", F.money(d.aum)], ["Holdings", d.holdingsCount.toLocaleString()], ["ISIN", d.isin]]
+    .map(k => `<div class="kv"><span class="k">${k[0]}</span><span class="v sm">${k[1]}</span></div>`).join("")}</div>`;
+  $("#listings").innerHTML = d.listings.map(l => `<div class="asset-row" style="padding:10px 6px">
+    <div class="asset-logo txt" style="width:32px;height:32px;font-size:10px">${l.ccy}</div>
+    <div class="asset-id"><div class="asset-tk" style="font-size:var(--text-sm)">${l.sy}</div><div class="asset-nm">${l.ex}</div></div>
+    <span class="badge badge-outline">${l.ccy}</span></div>`).join("");
+  $("#oneUnit").textContent = F.inr(d.price);
+})();
+</script>
+</body>
+</html>
